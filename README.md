@@ -1,12 +1,12 @@
 <p align="center"><img src="assets/logo.svg" width="88" height="88" alt="PyAI logo"></p>
 
-# PyAI — Voice AI
+# PyAI (pyai.com): Voice AI API, MCP Server and Agent Skills
 
-Add an interruptible voice assistant to a website, transcribe a noisy Hindi-English call with speaker labels, or turn a welcome script into audio. PyAI also supports approved phone calls, call summaries, compliance evidence, dubbing and narration.
+PyAI (`pyai.com`) is a Voice AI API and platform for speech-to-text (Hear), text-to-speech (Speak), realtime voice agents (Omni), managed telephony, call compliance (Trace), call summaries (Recap), voice agent testing (Sim), dubbing and narration. Add an interruptible voice assistant to a website, transcribe a noisy Hindi-English call with speaker labels, test a voice agent before release, or turn a welcome script into audio.
 
 For a visitor who clicks a button and talks on the page, start with the [website voice widget embed](skills/pyai-voice-agents/references/widget-embedding.md). You can inspect the HTML and recorded example before signing in.
 
-To manage your own project, connect with browser OAuth. Ask for the result you need in plain language; the plugin supplies the MCP connection and focused workflow skills.
+To manage your own project, connect with browser OAuth. Ask for the result you need in plain language; the plugin supplies the MCP connection and ten focused workflow skills.
 
 The official MCP Registry lists [com.pyai/mcp](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fmcp/versions/latest) for hosted access. The existing [io.github.atomsai/pyai](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.atomsai%2Fpyai/versions/latest) entry also includes the local npm package. [Add PyAI to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522pyai%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.pyai.com%252Fmcp%2522%257D) to review and install the hosted connection directly.
 
@@ -21,16 +21,34 @@ The official MCP Registry lists [com.pyai/mcp](https://registry.modelcontextprot
 | Voice agents | “Add a voice assistant to my website that visitors can interrupt.” | `pyai-voice-agents` |
 | Text-to-speech (TTS) | “Read this welcome message in a warm voice.” | `pyai-text-to-speech` |
 | Speech-to-text (STT) | “Transcribe this Hindi-English call in Latin letters with speaker labels.” | `pyai-transcription` |
+| Voice agent testing (Sim) | “Generate a noisy-call simulation suite for this agent and check the CI gate.” | `pyai-sim` |
 | Call compliance | “Find missing recording disclosures and show the evidence.” | `pyai-call-compliance` |
 | Call summaries | “Summarize this call and extract next steps.” | `pyai-call-summaries` |
 | Dubbing | “Dub this recording into a supported target language.” | `pyai-dubbing` |
 | Narration | “Turn this script into expressive narration with pauses.” | `pyai-narration` |
 
-Language, voice and rendering availability come from live capabilities. MCP can place explicitly authorized phone calls through managed telephony. Calls require an eligible project, telephony permissions, an owned caller number, an agent and sufficient credits. Creating an agent profile does not start a call. For website conversations, use the managed widget or build a custom interface with the realtime SDK.
+Language, voice and rendering availability come from live capabilities. MCP can place explicitly authorized phone calls through managed telephony. Calls require an eligible project, telephony permissions, an owned caller number, an agent and sufficient credits. Creating an agent profile does not start a call. Live Sim suite and benchmark runs consume `sim.minutes` for completed calls; read-only profile discovery, suite generation and CI gate checks do not place calls. For website conversations, use the managed widget or build a custom interface with the realtime SDK.
+
+## Install Agent Skills (`skills.sh`)
+
+Install all ten PyAI workflow skills into Cursor, Claude Code, Codex, Windsurf or any compatible coding agent with the `skills` CLI:
+
+```sh
+npx skills add atomsai/pyai-plugin
+```
+
+To inspect available skills without installing or to install a single workflow:
+
+```sh
+npx skills add atomsai/pyai-plugin --list
+npx skills add atomsai/pyai-plugin --skill pyai-text-to-speech pyai-transcription pyai-sim
+```
+
+Installing the Agent Skills supplies workflow instructions and guardrails; connect the hosted MCP server (`https://api.pyai.com/mcp`) below to execute PyAI tools through browser OAuth. A PyAI account and authorized project are required, and generation, calls and live simulation runs consume project usage.
 
 ## Connect
 
-Claude Code, Cursor and Factory use the same hosted MCP server and nine workflow skills. Claude Code can install directly from the AtomsAI marketplace below. Availability in each client’s default directory depends on that directory’s review.
+Claude Code, Cursor and Factory use the same hosted MCP server and ten workflow skills. Claude Code can install directly from the AtomsAI marketplace below. Availability in each client’s default directory depends on that directory’s review.
 
 For a direct MCP connection today, add this remote server in your client's MCP settings:
 
@@ -74,8 +92,6 @@ The first Voice & Speech release covers Hear, Speak and Recap. Cast, Dub, Trace 
 
 The [validation record](openclaw/validation.json) identifies the tested skill hashes, live synthetic CLI results, OpenClaw host runs, recovery fixtures and complete static/semantic scans. It distinguishes direct CLI success from actual skill loading and records failures and corrections. Physical speaker playback has not been verified.
 
-Find the hosted MCP server on [Smithery](https://smithery.ai/servers/gaurav-ywfe/pyai). Its listing points to the same PyAI endpoint and browser sign-in flow.
-
 [![PyAI Voice AI MCP connector](https://glama.ai/mcp/connectors/io.github.atomsai/pyai/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.atomsai/pyai)
 
 For engineers and terminal-based agents, install the CLI through the [official Homebrew tap](https://github.com/atomsai/homebrew-tap):
@@ -103,7 +119,7 @@ claude plugin marketplace add atomsai/pyai-plugin
 claude plugin install pyai@atomsai
 ```
 
-Start a fresh Claude Code session. Open `/mcp`, choose the plugin’s PyAI server and sign in to the intended project. Run the identity check above. Use `claude plugin details pyai@atomsai` for the nine skills and one MCP server. Use `claude mcp list` to check the connection. The plugin supplies the hosted connection, so you only need one PyAI entry for this installation.
+Start a fresh Claude Code session. Open `/mcp`, choose the plugin’s PyAI server and sign in to the intended project. Run the identity check above. Use `claude plugin details pyai@atomsai` for the ten skills and one MCP server. Use `claude mcp list` to check the connection. The plugin supplies the hosted connection, so you only need one PyAI entry for this installation.
 
 ## Local plugin preview in Cursor
 
