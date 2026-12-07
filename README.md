@@ -8,7 +8,7 @@ For a visitor who clicks a button and talks on the page, start with the [website
 
 To manage your own project, connect with browser OAuth. Ask for the result you need in plain language; the plugin supplies the MCP connection and ten focused workflow skills.
 
-The official MCP Registry lists [com.pyai/mcp](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fmcp/versions/latest) for hosted access. The existing [io.github.atomsai/pyai](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.atomsai%2Fpyai/versions/latest) entry also includes the local npm package. [Add PyAI to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522pyai%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.pyai.com%252Fmcp%2522%257D) to review and install the hosted connection directly.
+The official MCP Registry lists [com.pyai/mcp](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fmcp/versions/latest) for both hosted OAuth access and local installation via `@pyai/mcp` (stdio). [Add PyAI to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522pyai%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.pyai.com%252Fmcp%2522%257D) to review and install the hosted connection directly.
 
 [Setup guide](https://pyai.com/mcp) · [API docs](https://docs.pyai.com) · [PyAI](https://pyai.com)
 
@@ -92,7 +92,7 @@ The first Voice & Speech release covers Hear, Speak and Recap. Cast, Dub, Trace 
 
 The [validation record](openclaw/validation.json) identifies the tested skill hashes, live synthetic CLI results, OpenClaw host runs, recovery fixtures and complete static/semantic scans. It distinguishes direct CLI success from actual skill loading and records failures and corrections. Physical speaker playback has not been verified.
 
-[![PyAI Voice AI MCP connector](https://glama.ai/mcp/connectors/io.github.atomsai/pyai/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.atomsai/pyai)
+[![PyAI Voice AI MCP connector](https://glama.ai/mcp/connectors/com.pyai/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.pyai/mcp)
 
 For engineers and terminal-based agents, install the CLI through the [official Homebrew tap](https://github.com/atomsai/homebrew-tap):
 
