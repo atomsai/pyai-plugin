@@ -67,6 +67,20 @@ Choose Connect/Sign in and complete browser OAuth. Select the intended PyAI proj
 
 A marketplace installation supplies the same hosted connection. In Grok Bot, connected apps appear under Settings → Plugins and can be attached with `@`; availability depends on the host's marketplace and account policy. A direct MCP connection loads server tools; installing this plugin also supplies the workflow skills.
 
+## Focused Domain MCP Endpoints
+
+For least-privilege access and smaller tool surfaces in coding or workflow agents, connect a domain-specific hosted MCP endpoint instead of the full-platform server (`https://api.pyai.com/mcp`). Every domain endpoint uses the same hosted Streamable HTTP transport (`"type": "http"`) with browser OAuth and publishes its own server card, Glama connector listing and Official MCP Registry entry:
+
+| Connector | Endpoint | Tools | Focus | Listings |
+| --- | --- | ---: | --- | --- |
+| **PyAI Speech & Media** (`com.pyai/speech`) | `https://api.pyai.com/mcp/speech` | 19 | Speak TTS, Hear STT, Cast narration and Dubbing | [Glama](https://glama.ai/mcp/connectors/com.pyai/speech) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fspeech/versions/latest) |
+| **PyAI Telephony** (`com.pyai/telephony`) | `https://api.pyai.com/mcp/telephony` | 18 | Phone numbers, outbound calls, live call control, SMS/MMS, SIP trunks and AMD | [Glama](https://glama.ai/mcp/connectors/com.pyai/telephony) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Ftelephony/versions/latest) |
+| **PyAI Sim** (`com.pyai/sim`) | `https://api.pyai.com/mcp/sim` | 18 | Voice agent simulation suites, benchmarks, load campaigns and CI gates | [Glama](https://glama.ai/mcp/connectors/com.pyai/sim) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fsim/versions/latest) |
+| **PyAI Voice Agents** (`com.pyai/agents`) | `https://api.pyai.com/mcp/agents` | 17 | Voice agent profiles, website voice widgets and Omni call records | [Glama](https://glama.ai/mcp/connectors/com.pyai/agents) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fagents/versions/latest) |
+| **PyAI Compliance & Recap** (`com.pyai/compliance`) | `https://api.pyai.com/mcp/compliance` | 16 | Trace call-compliance rules, findings, violations and Recap summaries | [Glama](https://glama.ai/mcp/connectors/com.pyai/compliance) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fcompliance/versions/latest) |
+
+To connect a single domain server directly, replace the URL in the `mcpServers` block above with any endpoint from the table (for example, `"url": "https://api.pyai.com/mcp/speech"`).
+
 ## More installation options
 
 For Cline, follow [llms-install.md](llms-install.md) for the hosted Streamable HTTP configuration, browser sign-in and a discovery-only check. The Cline marketplace submission is separate from direct installation.
