@@ -1,52 +1,55 @@
-# Claude Directory submission packet
+# Claude Directory & Marketplace Submission Packet
 
-Prepared September 9, 2026. This is a review packet, not a submitted or approved listing. The current account cannot access the Team/Enterprise directory submission portal.
+Updated December 10, 2026 for [claude.ai/directory/manage](https://claude.ai/directory/manage) (docs: [claude.com/docs/directory/publish](https://claude.com/docs/directory/publish)).
 
-## Listing fields
+> **Submission tip:** Submit as a **Plugin bundle** (remote MCP connector + Agent Skills + MCP Apps interactive UI) from the long-term owning `AtomsAI` organization on a paid Claude plan (`Pro`, `Max`, `Team`, or `Enterprise`). For enterprise buyers with committed Anthropic spend, also apply on the separate Claude Marketplace commercial track.
+
+## Listing Fields
 
 | Field | Copy |
 | --- | --- |
 | Name | PyAI |
-| Tagline | Create speech, transcribe audio, and build voice agents |
-| Suggested categories | Developer tools; Productivity; Audio (choose available portal categories) |
-| Website and setup | https://pyai.com/mcp |
-| Documentation | https://docs.pyai.com |
-| Support | https://github.com/atomsai/pyai-plugin/issues |
-| Privacy | https://pyai.com/legal/privacy |
-| Terms | https://pyai.com/legal/terms |
-| Icon | https://raw.githubusercontent.com/atomsai/pyai-plugin/main/assets/logo.png |
-| Suggested permanent slug | pyai |
+| Publisher | AtomsAI, Inc. |
+| Tagline | Create speech, transcribe audio, test and build voice agents |
+| Suggested categories | Developer tools; Productivity; Audio |
+| Website & setup | `https://pyai.com/mcp` |
+| Documentation | `https://docs.pyai.com/guides/mcp` |
+| Support | `support@pyai.com` · `https://github.com/atomsai/pyai-plugin/issues` |
+| Privacy | `https://pyai.com/legal/privacy` |
+| Terms | `https://pyai.com/legal/terms` |
+| Icon | `https://raw.githubusercontent.com/atomsai/pyai-plugin/main/assets/logo-400.png` |
+| Suggested permanent slug | `pyai` |
 
 ## Description
 
-Create speech, transcribe recordings, build voice agent profiles, and dub audio with PyAI. Generate expressive narration with Cast, analyze call compliance with Trace, and extract summaries and action items with Recap. Connect your PyAI account through browser sign-in and choose the project you want to use. Start by asking which tools support your task, then provide the text, audio, or authorized record you want to work with.
+Create speech, transcribe multilingual recordings, build voice agent profiles, test voice agents with noisy-call simulations, and dub audio with PyAI. Generate expressive narration with Cast, analyze call compliance with Trace, and extract structured call summaries with Recap. Connect your PyAI account through browser OAuth and choose the project you want to use.
 
-A PyAI account and authorized project are required. Audio generation and processing consume project usage. Supported voices, languages, and rendering options are discovered from the live service. Voice agent profiles connect to live calls through the appropriate SDK or telephony integration.
+A PyAI account and authorized project are required. Audio generation, transcription, and live simulation runs consume project usage. Supported voices, languages, and rendering options are discovered live from the connected server.
 
-## Connection and permissions
+## Connection & Endpoints
 
-- Streamable HTTP endpoint: `https://api.pyai.com/mcp`.
-- OAuth authorization code flow, dynamic client registration, S256 PKCE, refresh-token rotation and project consent.
-- Discovery: `https://api.pyai.com/.well-known/oauth-authorization-server` and `https://api.pyai.com/.well-known/oauth-protected-resource/mcp`.
-- No static API key or client secret should be pasted into chat or this public repository.
-- Public tool catalog: `https://pyai.com/mcp-tools.json`. There are 43 tools in the 0.3.2 catalog; scan again before submitting.
-- Project operations access only the project and scopes approved through OAuth. Some tools generate billable media or change agent/configuration records. Configuration-read tools can require configure scopes that also allow writes; reviewers must inspect these permissions explicitly.
-- Inputs may include scripts, audio URLs, recordings, transcripts, and project record identifiers. Outputs include generated media, transcripts, job status, agent profiles, compliance findings, and summaries. Use the published privacy policy for data handling; do not invent retention or residency guarantees.
+- **Recommended focused connectors** (separate OAuth audiences, minimal scopes):
+  - `https://api.pyai.com/mcp/speech` (19 tools — Speak, Hear, Cast, Dub)
+  - `https://api.pyai.com/mcp/agents` (17 tools — Omni voice agents & website widgets)
+  - `https://api.pyai.com/mcp/sim` (18 tools — Sim voice-agent testing & CI gates)
+  - `https://api.pyai.com/mcp/compliance` (16 tools — Trace compliance & Recap summaries)
+  - `https://api.pyai.com/mcp/transcription` (8 tools — dedicated read/transcribe connector for Claude chat)
+- **Full-platform endpoint:** `https://api.pyai.com/mcp` (100 tools, MCP `2026-07-28` + `2025-11-25`, Streamable HTTP)
+- **OAuth discovery:** `https://api.pyai.com/.well-known/oauth-authorization-server` & `https://api.pyai.com/.well-known/oauth-protected-resource/mcp` (supports DCR + PKCE `S256` and OAuth CIMD `private_key_jwt`).
+- **Interactive UI:** Supports MCP Apps (`io.modelcontextprotocol/ui`, `ui://pyai/speak-player`, `ui://pyai/hear-transcript`, `ui://pyai/sim-scorecard` once Wave 2 deploys).
 
-## Demonstration prompts
+## Demonstration Prompts
 
-1. Show me which PyAI tools support text-to-speech. Do not generate audio yet.
-2. Read this welcome message aloud using a supported preset voice.
-3. Transcribe this supplied recording and return its text.
-4. Create an appointment-booking voice agent profile; do not start a live call.
-5. Dub this supplied recording into a supported target language.
+1. Show me which PyAI tools support text-to-speech and check my connected project limits (no generation).
+2. Read "Welcome to AtomsAI customer care" aloud using a warm English voice.
+3. Transcribe this supplied Hindi-English call recording with speaker labels and timestamps.
+4. Create an appointment-booking voice agent profile (do not place a call).
+5. Generate a noisy-call simulation suite for my voice agent and check the CI gate.
 6. Summarize this authorized call and extract next steps with Recap.
 
-## Review evidence and remaining requirements
+## Pre-Submission Checklist
 
-Browser OAuth plus non-billable discovery succeeded in Claude on September 8, 2026. This is an endpoint smoke test, not an attestation that every tool has been exercised in Claude or that directory review has passed.
-
-Before submission: use an eligible organization owner, supply the authorized company/contact details and a dedicated reviewer account, execute every tool's required review test with synthetic data, record outcomes, complete the portal's data-handling questions, and have the owner review its policy attestations. Keep reviewer credentials out of this file and out of public GitHub issues.
-
-Portal: https://claude.ai/admin-settings/directory/submissions/new
-Requirements: https://claude.com/docs/connectors/building/submission
+- [ ] Sign in to `https://claude.ai/directory/manage` as an Owner of the `AtomsAI` paid organization.
+- [ ] Supply dedicated non-MFA reviewer credentials privately inside the portal form (never commit to git).
+- [ ] Attach screenshots of MCP Apps widgets (Speak player, Hear transcript viewer, Sim scorecard) once Wave 2 is live.
+- [ ] Complete portal data-handling and policy attestations (note: SOC 2 is in progress — do not claim certified).
