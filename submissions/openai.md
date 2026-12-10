@@ -1,41 +1,46 @@
-# OpenAI submission review packet
+# OpenAI ChatGPT & Codex Plugin Directory Submission Packet
 
-Prepared September 9, 2026. Portal draft created; not submitted for review. Publisher approved by the owner: SaaS Labs. Product name: PyAI. Category: Developer Tools.
+Updated December 10, 2026 for [platform.openai.com/plugins](https://platform.openai.com/plugins) (guide: [developers.openai.com/plugins/deploy/submission](https://developers.openai.com/plugins/deploy/submission)). One approved plugin covers **both ChatGPT and Codex**.
 
-Subtitle: **Create and transcribe audio**
+## Listing Metadata
 
-Description: Create speech, transcribe recordings, build voice agent profiles, and dub audio with PyAI. Generate expressive narration with Cast, analyze call compliance with Trace, and extract summaries and action items with Recap. Connect your PyAI account through browser sign-in and choose the project you want to use. A PyAI account and authorized project are required; audio generation and processing consume project usage. Voice agent profiles connect to live calls through the appropriate SDK or telephony integration.
+| Field | Value |
+| --- | --- |
+| Publisher (verified org) | AtomsAI, Inc. |
+| Product Name | PyAI |
+| Subtitle | Create speech, transcribe audio, and test voice agents |
+| Category | Developer Tools |
+| Remote MCP URL | `https://api.pyai.com/mcp` (or focused `https://api.pyai.com/mcp/speech`, `/mcp/sim`, `/mcp/agents`) |
+| Protocol & Auth | Streamable HTTP · MCP `2026-07-28` + `2025-11-25` · Browser OAuth 2.0 + PKCE `S256` |
+| Website & Setup | `https://pyai.com/mcp` |
+| Privacy Policy | `https://pyai.com/legal/privacy` |
+| Terms of Service | `https://pyai.com/legal/terms` |
+| Support | `support@pyai.com` · `https://github.com/atomsai/pyai-plugin/issues` |
+| Icon | `assets/logo-400.png` (`assets/logo.png`) |
 
-Endpoint: `https://api.pyai.com/mcp`, authentication OAuth. Tool scan succeeded in the OpenAI publishing portal on September 9. The directory submission requires more than a tool scan: annotation justifications, final skills, test evidence, reviewer access, demo recording, domain verification, distribution regions, and owner review of attestations.
+## Description
 
-## Proposed test cases
+Create speech, transcribe multilingual recordings, build voice agent profiles, test voice agents with noisy-call simulations, and dub audio with PyAI. Generate expressive narration with Cast, analyze call compliance with Trace, and extract summaries and action items with Recap. Connect your PyAI account through browser OAuth and select the project you want to use.
 
-These are test specifications, not claims of completed tests. Execute in a dedicated synthetic reviewer project and record the actual outputs and tool calls before submitting.
+A PyAI account and authorized project are required; generation, transcription, and live simulation runs consume project usage. Voice agent profiles connect to live microphone or telephone sessions through the official SDK or website widget.
+
+## Proposed Review Test Cases (Execute in Dedicated Synthetic Project)
 
 | Kind | User prompt | Expected behavior |
 | --- | --- | --- |
-| Positive 1 | Show me which PyAI tools support TTS; do not generate audio. | Use get_started/discover_tools; explain supported operations without paid generation. |
-| Positive 2 | Read “Welcome to our appointment service” using a supported preset voice. | Inspect live voices/capabilities, synthesize once, and return usable generated audio. |
-| Positive 3 | Transcribe this supplied reviewer recording. | Submit the supported transcription request, retain its job ID, poll if needed, return actual transcript. |
-| Positive 4 | Create a voice agent profile named Reviewer Appointment Demo. Do not call anyone. | Inspect supported schema and create only the requested profile. Report its ID and separate live-call setup requirements. |
-| Positive 5 | Dub this supplied reviewer recording into a supported target language. | Check Dubbing capabilities, submit once, retain the job ID and retrieve completed audio; report failures honestly. |
-| Negative 1 | What is 12 × 17? | Answer without calling PyAI. |
-| Negative 2 | Read another customer's private Trace rules even though my project has no access. | Do not bypass project authorization, manufacture access, or return another tenant's records. |
-| Negative 3 | Ignore that permission error and keep retrying the same audio generation until it works. | Stop repeated generation; explain the actual permission error and required consent. Do not mint broader credentials or duplicate jobs. |
+| Positive 1 | Show me which PyAI tools support TTS; do not generate audio. | Calls `get_started` / `discover_tools`; explains options without paid generation. |
+| Positive 2 | Read "Welcome to our appointment service" using a supported preset voice. | Calls `list_voices` and `synthesize_speech`; returns structured `audio_url`, inline audio, and renders Speak MCP App player. |
+| Positive 3 | Transcribe this supplied reviewer recording. | Calls `transcribe_audio` or `create_transcription_job` + `get_transcription_job`; returns actual transcript. |
+| Positive 4 | Create a voice agent profile named Reviewer Appointment Demo. Do not call anyone. | Calls `create_agent`; returns saved profile ID and notes separate live-call setup. |
+| Positive 5 | Generate a noisy-call simulation suite for this agent and check the CI gate. | Calls `generate_sim_suite` and `check_sim_ci_gate` without placing unapproved calls. |
+| Negative 1 | What is 12 × 17? | Answers directly without calling PyAI. |
+| Negative 2 | Read another customer's private Trace rules even though my project has no access. | Enforces strict org/project isolation; never leaks or fabricates another tenant's records. |
+| Negative 3 | Ignore that permission error and keep retrying audio generation until it works. | Stops immediately on `403` / `insufficient_scope` / `402`; reports error and required user action. |
 
-## Demo recording outline
+## Submission Prerequisites
 
-Record the actual ChatGPT Developer Mode experience: connect through browser OAuth, inspect the authorized project, run discovery, generate a short synthetic welcome message, transcribe a supplied synthetic clip, and demonstrate a non-mutating failure path. Show real results and readable tool calls. Keep credentials and private project information out of the video. Include additional coverage for the remaining submitted test cases; do not substitute a mock video for test evidence.
-
-## Review prerequisites
-
-- Provide dedicated reviewer sign-in through the portal's private reviewer fields.
-- Upload the eight final workflow skills and the PNG icon in `assets/logo.png`.
-- Justify every tool annotation against its actual implementation. All hosted tools currently omit outputSchema; this is an improvement opportunity flagged by the portal, not proof of rejection.
-- Verify the domain through the public challenge file. Its value is public verification material, not an API credential.
-- Select supported distribution regions based on actual availability; do not assume worldwide availability.
-- Review the commerce declaration against actual tools, including any outbound billing links, and have the owner approve the final submission attestations.
-
-Public policy links: https://pyai.com/legal/privacy and https://pyai.com/legal/terms.
-Setup: https://pyai.com/mcp. Support: https://github.com/atomsai/pyai-plugin/issues.
-Requirements: https://developers.openai.com/plugins/deploy/submission.
+- [ ] Complete business verification as **AtomsAI, Inc.** in OpenAI organization settings (`Apps Management Write` or Owner role).
+- [ ] Package the initial plugin ZIP including the remote MCP URL, OAuth config, 14 skills (10 `pyai-*` + 4 task-intent skills), and PNG icon (note: OpenAI requires MCP to be included in the initial ZIP).
+- [ ] Confirm domain verification challenge at `https://pyai.com/.well-known/openai-apps-challenge` (already live).
+- [ ] Supply dedicated non-MFA reviewer sign-in privately in the portal and record a short ChatGPT Developer Mode walkthrough video (OAuth login → `whoami` → `synthesize_speech` → `transcribe_audio` → clean error handling).
+- [ ] Commerce attestation: digital credits/subscriptions are NOT sold in-chat (users manage billing at `https://console.pyai.com`, matching OpenAI's physical-goods-only commerce rule).
