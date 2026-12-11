@@ -19,7 +19,7 @@ PyAI brings voice AI tools to your AI assistant. Build and manage voice agents, 
 ## Review notes
 
 - Format: single Cursor Plugin with eight Agent Skills and one remote MCP connection.
-- Authentication: client-managed browser OAuth at https://api.pyai.com/mcp.
+- Authentication: client-managed browser OAuth at https://api.pyai.com/mcp (Cursor plugin `mcp.json` connects to `https://api.pyai.com/mcp?auth=required` to trigger OAuth on initial connect).
 - A PyAI account and authorized project are required. Generation consumes usage.
 - The hosted MCP service was checked through actual browser OAuth and non-billable tool calls in ChatGPT and Claude on September 8, 2026. That verifies the endpoint, not marketplace installation of this new package in Cursor/Grok Bot.
 - Validate this package with `python3 scripts/validate.py --live`. Reviewers can perform a non-billable client check using `get_started` and `discover_tools` with query `TTS`.
