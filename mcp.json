@@ -2,7 +2,7 @@
   "mcpServers": {
     "pyai": {
       "type": "http",
-      "url": "https://api.pyai.com/mcp"
+      "url": "https://api.pyai.com/mcp?auth=required"
     }
   }
 }

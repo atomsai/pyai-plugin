@@ -63,6 +63,8 @@ For a direct MCP connection today, add this remote server in your client's MCP s
 }
 ```
 
+For **Cursor** (direct `.cursor/mcp.json` or this plugin's `mcp.json`), use `"url": "https://api.pyai.com/mcp?auth=required"` so Cursor initiates 1-click browser OAuth during initial connection rather than connecting unauthenticated (the OAuth resource remains `https://api.pyai.com/mcp`).
+
 Choose Connect/Sign in and complete browser OAuth. Select the intended PyAI project and review the requested scopes. No API key, client secret, local Node runtime or startup script is required for this hosted connection. A PyAI account and authorized project are required; generation consumes project usage.
 
 A marketplace installation supplies the same hosted connection. In Grok Bot, connected apps appear under Settings → Plugins and can be attached with `@`; availability depends on the host's marketplace and account policy. A direct MCP connection loads server tools; installing this plugin also supplies the workflow skills.
@@ -137,7 +139,7 @@ Start a fresh Claude Code session. Open `/mcp`, choose the plugin’s PyAI serve
 
 ## Local plugin preview in Cursor
 
-Clone this repository, then open Customize → Plugins → Add → From Local Repository and select the checkout. The included marketplace manifest points to the plugin at the repository root. Follow [Cursor's current plugin instructions](https://cursor.com/docs/reference/plugins). Grok Bot marketplace installation is a separate path; a local Cursor preview does not establish Grok Bot availability.
+Clone this repository, then open Customize → Plugins → Add → From Local Repository and select the checkout. The included marketplace manifest points to the plugin at the repository root, and `mcp.json` connects to `https://api.pyai.com/mcp?auth=required` so Cursor prompts for browser OAuth on initial connect. Follow [Cursor's current plugin instructions](https://cursor.com/docs/reference/plugins). Grok Bot marketplace installation is a separate path; a local Cursor preview does not establish Grok Bot availability.
 
 ## Install in Factory Droid
 

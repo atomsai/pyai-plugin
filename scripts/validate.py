@@ -58,7 +58,7 @@ def validate(live=False):
     require(len(view) == 4 and float(view[2]) == float(view[3]), 'Logo must be square')
     require(logo.find('{http://www.w3.org/2000/svg}rect') is not None, 'Logo needs a background plate')
     config = json.loads(local_file(manifest['mcpServers']).read_text())
-    require(config == {'mcpServers': {'pyai': {'type': 'http', 'url': 'https://api.pyai.com/mcp'}}}, 'Expected only the hosted OAuth connection, without stored credentials or startup commands')
+    require(config == {'mcpServers': {'pyai': {'type': 'http', 'url': 'https://api.pyai.com/mcp?auth=required'}}}, 'Expected only the hosted OAuth connection with auth=required for Cursor, without stored credentials or startup commands')
     factory = json.loads((ROOT / '.factory-plugin/plugin.json').read_text())
     for key in ('name', 'version', 'author', 'homepage', 'repository', 'license'):
         require(factory.get(key) == manifest[key], f'Factory metadata mismatch: {key}')
@@ -76,8 +76,11 @@ def validate(live=False):
             'Claude marketplace must resolve the root plugin')
     for key in ('name', 'version', 'author', 'description'):
         require(claude[key] == manifest[key], f'Claude metadata mismatch: {key}')
-    # Claude inventories its conventional root file; Factory uses the unprefixed filename.
-    require(json.loads((ROOT / '.mcp.json').read_text()) == config, 'Claude and Factory/Cursor must connect to the same hosted server')
+    # Claude inventories its conventional root file (.mcp.json) using the base URL;
+    # Cursor/Factory use mcp.json with ?auth=required so Cursor prompts OAuth on initialize.
+    claude_config = json.loads((ROOT / '.mcp.json').read_text())
+    require(claude_config == {'mcpServers': {'pyai': {'type': 'http', 'url': 'https://api.pyai.com/mcp'}}},
+            'Claude must connect to the hosted OAuth server without stored credentials or startup commands')
     skills_root = local_file(manifest['skills'])
     require(skills_root == ROOT / 'skills', 'Claude Code loads skills from the shared skills folder')
     skills = sorted(skills_root.glob('*/SKILL.md'))
@@ -123,30 +126,40 @@ def validate(live=False):
         catalog = public_json('https://pyai.com/mcp-tools.json')
         available = {tool['name'] for tool in catalog['tools']}
         require(referenced_tools <= available, f'Unknown hosted tools: {sorted(referenced_tools - available)}')
+        base_endpoint = claude_config['mcpServers']['pyai']['url']
+        cursor_endpoint = config['mcpServers']['pyai']['url']
         resource = public_json('https://api.pyai.com/.well-known/oauth-protected-resource/mcp')
-        require(resource['resource'] == config['mcpServers']['pyai']['url'], 'OAuth resource mismatch')
+        require(resource['resource'] == base_endpoint, 'OAuth resource mismatch')
         require(resource['authorization_servers'] == ['https://api.pyai.com'], 'Unexpected authorization server')
         oauth = public_json('https://api.pyai.com/.well-known/oauth-authorization-server')
         require(oauth['registration_endpoint'] == 'https://api.pyai.com/auth/mcp/register', 'DCR endpoint mismatch')
         require('S256' in oauth['code_challenge_methods_supported'], 'PKCE S256 unavailable')
-        endpoint = config['mcpServers']['pyai']['url']
-        server = mcp_result(endpoint, 'initialize', {
+        init_params = {
             'protocolVersion': '2025-11-25', 'capabilities': {},
             'clientInfo': {'name': 'pyai-plugin-validation', 'version': manifest['version']},
-        })
+        }
+        try:
+            mcp_result(cursor_endpoint, 'initialize', init_params)
+        except HTTPError as error:
+            with error:
+                require(error.code == 401 and 'oauth-protected-resource' in error.headers.get('WWW-Authenticate', ''),
+                        'Missing OAuth challenge on auth=required initialize')
+        else:
+            raise ValueError('Cursor auth=required endpoint must require sign-in on initialize')
+        server = mcp_result(base_endpoint, 'initialize', init_params)
         require('tools' in server['capabilities'], 'Hosted server has no tool capability')
-        tools = mcp_result(endpoint, 'tools/list', {})
+        tools = mcp_result(base_endpoint, 'tools/list', {})
         public_tools = {tool['name'] for tool in tools['tools']}
         require(referenced_tools <= public_tools, f'Tools missing from hosted server: {sorted(referenced_tools - public_tools)}')
         try:
-            mcp_result(endpoint, 'tools/call', {'name': 'whoami', 'arguments': {}})
+            mcp_result(base_endpoint, 'tools/call', {'name': 'whoami', 'arguments': {}})
         except HTTPError as error:
             with error:
                 require(error.code == 401 and 'oauth-protected-resource' in error.headers.get('WWW-Authenticate', ''),
                         'Missing OAuth challenge on project identity')
         else:
             raise ValueError('Anonymous project identity must require sign-in')
-        print(f"Hosted {server['serverInfo']['version']}: {len(public_tools)} public tools. Project identity required OAuth.")
+        print(f"Hosted {server['serverInfo']['version']}: {len(public_tools)} public tools. Cursor initialize and project identity required OAuth.")
     print(f'Package checks passed: {len(skills)} MCP skills, {len(openclaw_skills)} OpenClaw skills, hosted MCP config, metadata and logo. This does not prove marketplace installation.')
 
 
