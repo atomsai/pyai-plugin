@@ -81,6 +81,15 @@ def validate(live=False):
     claude_config = json.loads((ROOT / '.mcp.json').read_text())
     require(claude_config == {'mcpServers': {'pyai': {'type': 'http', 'url': 'https://api.pyai.com/mcp'}}},
             'Claude must connect to the hosted OAuth server without stored credentials or startup commands')
+    codex = json.loads((ROOT / '.codex-plugin/plugin.json').read_text())
+    for key in ('name', 'version', 'homepage', 'repository', 'license'):
+        require(codex.get(key) == manifest[key], f'Codex metadata mismatch: {key}')
+    require(codex.get('author', {}).get('name') == manifest['author']['name'], 'Codex author mismatch')
+    require(local_file(codex['mcpServers']) == ROOT / '.mcp.json', 'Codex must point to root .mcp.json')
+    require(local_file(codex['skills']) == ROOT / 'skills', 'Codex must share root skills folder')
+    vscode_config = json.loads((ROOT / '.vscode/mcp.json').read_text())
+    require(vscode_config == {'servers': {'pyai': {'type': 'http', 'url': 'https://api.pyai.com/mcp'}}},
+            'VS Code must connect to the hosted OAuth server without stored credentials')
     skills_root = local_file(manifest['skills'])
     require(skills_root == ROOT / 'skills', 'Claude Code loads skills from the shared skills folder')
     skills = sorted(skills_root.glob('*/SKILL.md'))
