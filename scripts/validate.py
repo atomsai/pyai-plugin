@@ -4,10 +4,13 @@ import argparse
 import json
 import re
 import sys
+import tomllib
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
+
+import mcp_config
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -40,7 +43,44 @@ def mcp_result(endpoint, method, params):
     return envelope['result']
 
 
+def validate_profiles(live):
+    for profile in mcp_config.PROFILES:
+        path = '/mcp' if profile == 'full' else f'/mcp/{profile}'
+        endpoint = 'https://api.pyai.com' + path
+        name = 'pyai' if profile == 'full' else f'pyai-{profile}'
+        for client in mcp_config.CLIENTS:
+            for force in (False, True):
+                output = mcp_config.config(profile, client, force)
+                url = endpoint + ('?auth=required' if force or client in ('cursor', 'factory') else '')
+                if client == 'codex':
+                    require(tomllib.loads(output) == {'mcp_servers': {name: {'url': url}}}, 'Invalid Codex TOML')
+                else:
+                    key = 'servers' if client == 'vscode' else 'mcpServers'
+                    require(json.loads(output) == {key: {name: {'type': 'http', 'url': url}}},
+                            f'Invalid single-connection configuration: {client}/{profile}')
+        if not live or profile == 'full':
+            continue
+        prm = public_json('https://api.pyai.com/.well-known/oauth-protected-resource' + path)
+        require(prm['resource'] == endpoint and prm['authorization_servers'] == ['https://api.pyai.com'],
+                f'Unexpected OAuth audience or issuer for {profile}')
+        tools = mcp_result(endpoint, 'tools/list', {})['tools']
+        names = {tool['name'] for tool in tools}
+        identity = 'whoami' if profile == 'transcription' else 'get_project_info'
+        require(identity in names and len(names) == len(tools), f'Invalid {profile} catalog')
+        try:
+            mcp_result(endpoint + '?auth=required', 'tools/list', {})
+        except HTTPError as error:
+            with error:
+                expected = f'resource_metadata="https://api.pyai.com/.well-known/oauth-protected-resource{path}"'
+                require(error.code == 401 and expected in error.headers.get('WWW-Authenticate', ''),
+                        f'Incorrect OAuth challenge for {profile}')
+        else:
+            raise ValueError(f'{profile} accepted anonymous access with auth=required')
+        print(f'{profile}: {len(names)} tools, verified audience and OAuth challenge')
+
+
 def validate(live=False):
+    validate_profiles(live)
     manifest = json.loads((ROOT / '.cursor-plugin/plugin.json').read_text())
     marketplace = json.loads((ROOT / '.cursor-plugin/marketplace.json').read_text())
     require(marketplace.get('owner', {}).get('name') == manifest['author']['name'], 'Marketplace publisher mismatch')

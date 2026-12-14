@@ -6,7 +6,7 @@ PyAI (`pyai.com`) is a Voice AI API and platform for speech-to-text (Hear), text
 
 For a visitor who clicks a button and talks on the page, start with the [website voice widget embed](skills/pyai-voice-agents/references/widget-embedding.md). You can inspect the HTML and recorded example before signing in.
 
-To manage your own project, connect with browser OAuth. Ask for the result you need in plain language; the plugin supplies the MCP connection and ten focused workflow skills.
+To manage your own project, connect with browser OAuth. [Choose one focused server](#focused-domain-mcp-endpoints) for a single workflow, or install the full plugin for workflows that use several products.
 
 The official MCP Registry lists [com.pyai/mcp](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fmcp/versions/latest) for both hosted OAuth access and local installation via `@pyai/mcp` (stdio). [Add PyAI to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522pyai%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.pyai.com%252Fmcp%2522%257D) to review and install the hosted connection directly.
 
@@ -31,7 +31,7 @@ Language, voice and rendering availability come from live capabilities. MCP can 
 
 ## Install Agent Skills (`skills.sh`)
 
-Install all ten PyAI workflow skills into Cursor, Claude Code, Codex, Windsurf or any compatible coding agent with the `skills` CLI:
+Install the PyAI workflow skills into Cursor, Claude Code, Codex, Windsurf or any compatible coding agent with the `skills` CLI:
 
 ```sh
 npx skills add atomsai/pyai-plugin
@@ -48,7 +48,7 @@ Installing the Agent Skills supplies workflow instructions and guardrails; conne
 
 ## Connect
 
-Claude Code, Cursor and Factory use the same hosted MCP server and ten workflow skills. Claude Code can install directly from the AtomsAI marketplace below. Availability in each client’s default directory depends on that directory’s review.
+Claude Code, Cursor and Factory use the same hosted MCP server and workflow skills. Claude Code can install directly from the AtomsAI marketplace below. Availability in each client’s default directory depends on that directory’s review.
 
 For a direct MCP connection today, add this remote server in your client's MCP settings:
 
@@ -71,12 +71,25 @@ A marketplace installation supplies the same hosted connection. In Grok Bot, con
 
 ## Focused Domain MCP Endpoints
 
-For least-privilege access and smaller tool surfaces in coding or workflow agents, connect a domain-specific hosted MCP endpoint instead of the full-platform server (`https://api.pyai.com/mcp`). Every domain endpoint uses the same hosted Streamable HTTP transport (`"type": "http"`) with browser OAuth and publishes its own server card, Glama connector listing and Official MCP Registry entry:
+For a smaller tool list and narrower permissions, connect **one** server instead of loading the full plugin alongside it. Each endpoint has its own OAuth audience. Review the project and permissions when you sign in.
+
+For transcribing authorized recordings or reading existing call records, choose `https://api.pyai.com/mcp/transcription`. It uses `whoami` for project information. Do not use this connector for personal health information. The other focused servers below use `get_project_info`. Always inspect the connected tool names and inputs; some differ from the full plugin's skills.
+
+To generate a single connection from this checkout, run **one** of these examples:
+
+```sh
+python3 scripts/mcp_config.py transcription --client cursor
+python3 scripts/mcp_config.py agents --client vscode
+python3 scripts/mcp_config.py speech --client codex
+python3 scripts/mcp_config.py sim --client claude --require-login
+```
+
+Choose `transcription`, `speech`, `agents`, `telephony`, `sim`, `compliance` or `full`. The command prints a snippet, never edits settings or stores credentials. Merge its entry into the client's existing MCP configuration (TOML for Codex, JSON for Cursor, Claude Code, VS Code and Factory). Use `--require-login` if your client needs an OAuth challenge at connection time. Cursor and Factory use that setting by default.
 
 | Connector | Endpoint | Tools | Focus | Listings |
 | --- | --- | ---: | --- | --- |
 | **PyAI Speech & Media** (`com.pyai/speech`) | `https://api.pyai.com/mcp/speech` | 19 | Speak TTS, Hear STT, Cast narration and Dubbing | [Glama](https://glama.ai/mcp/connectors/com.pyai/speech) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fspeech/versions/latest) |
-| **PyAI Telephony** (`com.pyai/telephony`) | `https://api.pyai.com/mcp/telephony` | 18 | Phone numbers, outbound calls, live call control, SMS/MMS, SIP trunks and AMD | [Glama](https://glama.ai/mcp/connectors/com.pyai/telephony) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Ftelephony/versions/latest) |
+| **PyAI Telephony** (`com.pyai/telephony`) | `https://api.pyai.com/mcp/telephony` | 19 | Phone numbers, outbound calls, live call control, SMS/MMS, SIP trunks and AMD | [Glama](https://glama.ai/mcp/connectors/com.pyai/telephony) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Ftelephony/versions/latest) |
 | **PyAI Sim** (`com.pyai/sim`) | `https://api.pyai.com/mcp/sim` | 18 | Voice agent simulation suites, benchmarks, load campaigns and CI gates | [Glama](https://glama.ai/mcp/connectors/com.pyai/sim) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fsim/versions/latest) |
 | **PyAI Voice Agents** (`com.pyai/agents`) | `https://api.pyai.com/mcp/agents` | 17 | Voice agent profiles, website voice widgets and Omni call records | [Glama](https://glama.ai/mcp/connectors/com.pyai/agents) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fagents/versions/latest) |
 | **PyAI Compliance & Recap** (`com.pyai/compliance`) | `https://api.pyai.com/mcp/compliance` | 16 | Trace call-compliance rules, findings, violations and Recap summaries | [Glama](https://glama.ai/mcp/connectors/com.pyai/compliance) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fcompliance/versions/latest) |
