@@ -51,7 +51,7 @@ A PyAI account and authorized project are required. Audio generation, transcript
 ## Current Verified Pricing (for reviewer context)
 
 - Speak TTS: `$0.015/min` (free Test credits included on signup)
-- Hear STT: `$0.002/min` recorded, `$0.0038/min` live streaming
+- Hear STT: `$0.002/min` live streaming, `$0.001/min` recorded/async
 - Omni voice agents: `$0.039/min` (BYO LLM)
 - Managed phone line: `$0.01/min` US/Canada (`₹1/min` India)
 - Guarded actions: number purchase requires `confirm: true`, `max_monthly_cost_cents`, and `idempotency_key`; outbound calls require explicit user approval; website widget publishing requires `preview_website_widget` + explicit `approved: true`.
