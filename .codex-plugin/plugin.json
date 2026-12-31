@@ -1,6 +1,6 @@
 {
   "name": "pyai",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Build an interruptible website voice assistant in one prompt, transcribe Hindi-English calls with speaker labels, generate speech, dub recordings, test voice agents with Sim, or make user-approved calls.",
   "author": {
     "name": "AtomsAI",

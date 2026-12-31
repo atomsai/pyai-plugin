@@ -8,6 +8,11 @@ description: "Connect to PyAI, discover its focused voice AI MCP servers and too
 Use the connected PyAI tool schemas as the source of truth; clients may prefix tool IDs with the server name. If PyAI is disconnected, direct the user to the host's browser sign-in. Keep credentials out of chat and respect the selected project.
 
 Tools: `get_started`, `discover_tools`, `magic_setup`, `whoami`
+Tools (speech): `get_project_info`, `list_voices`, `synthesize_speech`, `transcribe_audio`
+Tools (agents): `get_project_info`, `magic_setup`, `list_agents`, `create_agent`
+Tools (sim): `get_project_info`, `list_sim_profiles`, `generate_sim_suite`, `check_sim_ci_gate`
+Tools (telephony): `get_project_info`, `list_phone_numbers`, `create_call`
+Tools (compliance): `get_project_info`, `list_trace_interactions`, `list_recap_calls`
 
 For a discovery request ("what can PyAI do?"), call `get_started` or `discover_tools` with the user's exact task and stop there. For a concrete Test-project request (like saying a phrase aloud or creating a demo voice agent with `magic_setup`), execute the matching tool directly on the first turn without stalling on an extra `whoami` check.
 

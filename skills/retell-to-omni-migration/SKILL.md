@@ -8,6 +8,9 @@ description: "Benchmark an existing Retell AI voice agent against a 1-click PyAI
 Use this skill when comparing an existing Retell AI voice agent against PyAI Omni, auditing call latency or noisy-call reliability, or migrating a voice receptionist or outbound agent from Retell to PyAI Omni. Connect PyAI's hosted OAuth MCP server (`https://api.pyai.com/mcp`, or focused `/mcp/sim`, `/mcp/agents`, `/mcp/telephony`) via browser sign-in. Never paste API keys into chat.
 
 Tools: `whoami`, `list_voices`, `list_sim_profiles`, `register_sim_target`, `create_sim_shadow_omni`, `generate_sim_suite`, `run_sim_benchmark`, `get_sim_benchmark`, `check_sim_ci_gate`, `create_agent`, `update_agent`, `set_agent_knowledge`, `set_agent_tools`, `draft_website_widget`, `preview_website_widget`, `publish_website_widget`, `telephony_list_numbers`, `telephony_bind_number`
+Tools (sim): `get_project_info`, `list_sim_profiles`, `register_sim_target`, `create_sim_shadow_omni`, `generate_sim_suite`, `run_sim_benchmark`, `get_sim_benchmark`, `check_sim_ci_gate`
+Tools (agents): `get_project_info`, `magic_setup`, `create_agent`, `update_agent`, `set_agent_knowledge`, `set_agent_tools`, `draft_website_widget`, `preview_website_widget`, `publish_website_widget`
+Tools (telephony): `get_project_info`, `list_phone_numbers`, `assign_phone_number`
 
 Read-only discovery (`list_voices`, `list_sim_profiles`, `generate_sim_suite`, `check_sim_ci_gate`) consumes zero calls and can run directly on the first turn. Call `whoami` (or `get_project_info` on focused servers) before billable Live-project runs or after auth/billing errors, and confirm explicitly with the user before starting metered `run_sim_benchmark` runs or binding live phone numbers.
 
