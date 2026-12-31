@@ -10,7 +10,7 @@ To manage your own project, connect with browser OAuth. [Choose one focused serv
 
 The official MCP Registry lists [com.pyai/mcp](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fmcp/versions/latest) for both hosted OAuth access and local installation via `@pyai/mcp` (stdio). [Add PyAI to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522pyai%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.pyai.com%252Fmcp%2522%257D) to review and install the hosted connection directly.
 
-[Setup guide](https://pyai.com/mcp) · [API docs](https://docs.pyai.com) · [PyAI](https://pyai.com)
+[Agent install guide](INSTALL.md) · [Setup guide](https://pyai.com/mcp) · [API docs](https://docs.pyai.com) · [PyAI](https://pyai.com)
 
 ## What you can do
 
