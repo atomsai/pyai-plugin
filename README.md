@@ -46,11 +46,33 @@ npx skills add atomsai/pyai-plugin --skill pyai-text-to-speech pyai-transcriptio
 
 Installing the Agent Skills supplies workflow instructions and guardrails; connect the hosted MCP server (`https://api.pyai.com/mcp`) below to execute PyAI tools through browser OAuth. A PyAI account and authorized project are required, and generation, calls and live simulation runs consume project usage.
 
-## Connect
+## Connect (Focused Servers Recommended)
 
-Claude Code, Cursor and Factory use the same hosted MCP server and workflow skills. Claude Code can install directly from the AtomsAI marketplace below. Availability in each client’s default directory depends on that directory’s review.
+For the smallest context footprint and narrowest OAuth permissions, connect **one focused domain server (16 to 21 tools)** for your primary workflow instead of loading the full 104-tool server. Each endpoint has its own OAuth audience, preselects your free `Test` project when available, and renews automatically while in use (ending after 30 idle days or one year).
 
-For a direct MCP connection today, add this remote server in your client's MCP settings:
+| Connector | Endpoint | Tools | Focus | Listings |
+| --- | --- | ---: | --- | --- |
+| **PyAI Speech & Media** (`com.pyai/speech`) | `https://api.pyai.com/mcp/speech` | 19 | Speak TTS, Hear STT, Cast narration and Dubbing | [Glama](https://glama.ai/mcp/connectors/com.pyai/speech) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fspeech/versions/latest) |
+| **PyAI Voice Agents** (`com.pyai/agents`) | `https://api.pyai.com/mcp/agents` | 18 | 1-prompt `magic_setup`, Omni profiles, website voice widgets and call records | [Glama](https://glama.ai/mcp/connectors/com.pyai/agents) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fagents/versions/latest) |
+| **PyAI Sim** (`com.pyai/sim`) | `https://api.pyai.com/mcp/sim` | 18 | Voice agent simulation suites, benchmarks, load campaigns and CI gates | [Glama](https://glama.ai/mcp/connectors/com.pyai/sim) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fsim/versions/latest) |
+| **PyAI Telephony** (`com.pyai/telephony`) | `https://api.pyai.com/mcp/telephony` | 21 | Phone numbers, outbound calls, live call control, SMS/MMS, SIP trunks and AMD | [Glama](https://glama.ai/mcp/connectors/com.pyai/telephony) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Ftelephony/versions/latest) |
+| **PyAI Compliance & Recap** (`com.pyai/compliance`) | `https://api.pyai.com/mcp/compliance` | 16 | Trace call-compliance rules, findings, violations and Recap summaries | [Glama](https://glama.ai/mcp/connectors/com.pyai/compliance) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fcompliance/versions/latest) |
+| **PyAI Transcription** (`com.pyai/transcription`) | `https://api.pyai.com/mcp/transcription` | 8 | Read-focused transcription and call records (uses `whoami`) | [Setup guide](https://pyai.com/mcp) |
+
+To generate a single focused connection from this checkout, run **one** of these examples:
+
+```sh
+python3 scripts/mcp_config.py speech --client cursor
+python3 scripts/mcp_config.py agents --client claude
+python3 scripts/mcp_config.py sim --client codex
+python3 scripts/mcp_config.py speech --client vscode
+```
+
+Choose `speech`, `agents`, `sim`, `telephony`, `compliance`, `transcription`, or `full`. The command prints a snippet and never edits settings or stores credentials. Use `--require-login` if your client needs an OAuth challenge at connection time (enabled by default for Cursor and Factory).
+
+### Full-Platform Endpoint (104 tools)
+
+Install this full plugin or connect `https://api.pyai.com/mcp` when your workflow spans multiple domains across all 15 bundled skills:
 
 ```json
 {
@@ -63,38 +85,11 @@ For a direct MCP connection today, add this remote server in your client's MCP s
 }
 ```
 
-For **Cursor** (direct `.cursor/mcp.json` or this plugin's `mcp.json`), use `"url": "https://api.pyai.com/mcp?auth=required"` so Cursor initiates 1-click browser OAuth during initial connection rather than connecting unauthenticated (the OAuth resource remains `https://api.pyai.com/mcp`).
+For **Cursor** (direct `.cursor/mcp.json` or this plugin's `mcp.json`), use `"url": "https://api.pyai.com/mcp?auth=required"` (or `"https://api.pyai.com/mcp/speech?auth=required"` for a focused server) so Cursor initiates 1-click browser OAuth during initial connection rather than connecting unauthenticated.
 
 Choose Connect/Sign in and complete browser OAuth. Select the intended PyAI project and review the requested scopes. No API key, client secret, local Node runtime or startup script is required for this hosted connection. A PyAI account and authorized project are required; generation consumes project usage.
 
-A marketplace installation supplies the same hosted connection. In Grok Bot, connected apps appear under Settings → Plugins and can be attached with `@`; availability depends on the host's marketplace and account policy. A direct MCP connection loads server tools; installing this plugin also supplies the workflow skills.
-
-## Focused Domain MCP Endpoints
-
-For a smaller tool list and narrower permissions, connect **one** server instead of loading the full plugin alongside it. Each endpoint has its own OAuth audience. Review the project and permissions when you sign in.
-
-For transcribing authorized recordings or reading existing call records, choose `https://api.pyai.com/mcp/transcription`. It uses `whoami` for project information. Do not use this connector for personal health information. The other focused servers below use `get_project_info`. Always inspect the connected tool names and inputs; some differ from the full plugin's skills.
-
-To generate a single connection from this checkout, run **one** of these examples:
-
-```sh
-python3 scripts/mcp_config.py transcription --client cursor
-python3 scripts/mcp_config.py agents --client vscode
-python3 scripts/mcp_config.py speech --client codex
-python3 scripts/mcp_config.py sim --client claude --require-login
-```
-
-Choose `transcription`, `speech`, `agents`, `telephony`, `sim`, `compliance` or `full`. The command prints a snippet, never edits settings or stores credentials. Merge its entry into the client's existing MCP configuration (TOML for Codex, JSON for Cursor, Claude Code, VS Code and Factory). Use `--require-login` if your client needs an OAuth challenge at connection time. Cursor and Factory use that setting by default.
-
-| Connector | Endpoint | Tools | Focus | Listings |
-| --- | --- | ---: | --- | --- |
-| **PyAI Speech & Media** (`com.pyai/speech`) | `https://api.pyai.com/mcp/speech` | 19 | Speak TTS, Hear STT, Cast narration and Dubbing | [Glama](https://glama.ai/mcp/connectors/com.pyai/speech) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fspeech/versions/latest) |
-| **PyAI Telephony** (`com.pyai/telephony`) | `https://api.pyai.com/mcp/telephony` | 19 | Phone numbers, outbound calls, live call control, SMS/MMS, SIP trunks and AMD | [Glama](https://glama.ai/mcp/connectors/com.pyai/telephony) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Ftelephony/versions/latest) |
-| **PyAI Sim** (`com.pyai/sim`) | `https://api.pyai.com/mcp/sim` | 18 | Voice agent simulation suites, benchmarks, load campaigns and CI gates | [Glama](https://glama.ai/mcp/connectors/com.pyai/sim) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fsim/versions/latest) |
-| **PyAI Voice Agents** (`com.pyai/agents`) | `https://api.pyai.com/mcp/agents` | 17 | Voice agent profiles, website voice widgets and Omni call records | [Glama](https://glama.ai/mcp/connectors/com.pyai/agents) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fagents/versions/latest) |
-| **PyAI Compliance & Recap** (`com.pyai/compliance`) | `https://api.pyai.com/mcp/compliance` | 16 | Trace call-compliance rules, findings, violations and Recap summaries | [Glama](https://glama.ai/mcp/connectors/com.pyai/compliance) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.pyai%2Fcompliance/versions/latest) |
-
-To connect a single domain server directly, replace the URL in the `mcpServers` block above with any endpoint from the table (for example, `"url": "https://api.pyai.com/mcp/speech"`).
+A marketplace installation supplies the same hosted connection. In Grok Bot, connected apps appear under Settings → Plugins and can be attached with `@`; availability depends on the host's marketplace and account policy. A direct MCP connection loads server tools; installing this plugin also supplies the 15 workflow skills.
 
 ## More installation options
 
@@ -135,9 +130,9 @@ The speech command consumes project usage. The tap checks for new stable SDK/CLI
 
 ## Check the connection
 
-An anonymous client can initialize the hosted server and list tools. Choose the intended organization and project when signing in. Before generating media or changing a resource, ask “Use PyAI `whoami` to show the project ID, environment, scopes and billing or usage limits. Stop here.” Confirm the project and resolve any unclear limits before continuing.
+An anonymous client can initialize the hosted server and list tools. When signing in, PyAI preselects your free `Test` project when available and renews the connection while in use (ending after 30 idle days or one year). On a Test project, you can run a direct prompt immediately, for example: `Say "Welcome to PyAI" in a warm voice` or `Set up a dental receptionist voice agent with magic_setup`.
 
-To check routing, ask “Use `discover_tools` for a website voice assistant that visitors can interrupt. Show the next step and stop before creating anything.”
+To inspect identity and limits without generating audio or changing resources, ask: `Use PyAI whoami to show the project ID, environment, scopes and billing limits. Stop here.` To check routing, ask: `Use discover_tools for a website voice assistant that visitors can interrupt. Show the next step and stop before creating anything.`
 
 ## Install in Claude Code
 
@@ -148,7 +143,7 @@ claude plugin marketplace add atomsai/pyai-plugin
 claude plugin install pyai@atomsai
 ```
 
-Start a fresh Claude Code session. Open `/mcp`, choose the plugin’s PyAI server and sign in to the intended project. Run the identity check above. Use `claude plugin details pyai@atomsai` for the ten skills and one MCP server. Use `claude mcp list` to check the connection. The plugin supplies the hosted connection, so you only need one PyAI entry for this installation.
+Start a fresh Claude Code session. Open `/mcp`, choose the plugin’s PyAI server and sign in to the intended project. Use `claude plugin details pyai@atomsai` to inspect the 15 skills and one MCP server, and `claude mcp list` to check the connection. The plugin supplies the hosted connection, so you only need one PyAI entry for this installation.
 
 ## Local plugin preview in Cursor
 

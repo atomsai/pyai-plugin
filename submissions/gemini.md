@@ -1,13 +1,13 @@
 # Google Gemini & Search Connected Apps Submission Packet
 
-Prepared December 10, 2026 for [connected.google.com/console](https://connected.google.com/console) (guide: [developers.google.com/connected-apps/mcp](https://developers.google.com/connected-apps/mcp)).
+Updated December 31, 2026 for [connected.google.com/console](https://connected.google.com/console) (guide: [developers.google.com/connected-apps/mcp](https://developers.google.com/connected-apps/mcp)).
 
 ## Recommended Initial Connected App Scope
 
-Google Connected Apps surfaces across **both the Gemini app and Google Search** (currently in preview with ~50+ apps — strong early-mover category visibility). Start with focused, high-reliability MCP endpoints rather than exposing 100 tools at once:
+Google Connected Apps surfaces across **both the Gemini app and Google Search** (currently in preview with ~50+ apps, offering strong early-mover category visibility). Start with focused, high-reliability MCP endpoints rather than exposing 104 tools at once:
 
-- **Primary recommended endpoint:** `https://api.pyai.com/mcp/speech` (19 tools — Speak TTS, Hear STT, Cast narration, Dub)
-- **Secondary endpoint (or full-platform option):** `https://api.pyai.com/mcp/agents` (17 tools — Voice Agents & website voice widgets) or `https://api.pyai.com/mcp`
+- **Primary recommended endpoint:** `https://api.pyai.com/mcp/speech` (19 tools: Speak TTS, Hear STT, Cast narration, Dub)
+- **Secondary endpoint (or full-platform option):** `https://api.pyai.com/mcp/agents` (18 tools: 1-prompt `magic_setup`, Voice Agents & website voice widgets) or `https://api.pyai.com/mcp`
 
 ## Prerequisites Checklist
 

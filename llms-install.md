@@ -6,15 +6,14 @@ and workflow skills; the service implementation is hosted by PyAI.
 
 ## Hosted connection
 
-In Cline's MCP server settings, add a remote Streamable HTTP server named `pyai`
-with URL `https://api.pyai.com/mcp`. For Cline versions using JSON settings:
+In Cline's MCP server settings, add a remote Streamable HTTP server. For a single workflow and smaller context window, connect a focused endpoint such as `https://api.pyai.com/mcp/speech` (19 tools) or `https://api.pyai.com/mcp/agents` (18 tools). For multi-product workflows, connect the full server `https://api.pyai.com/mcp` (104 tools):
 
 ```json
 {
   "mcpServers": {
-    "pyai": {
+    "pyai-speech": {
       "type": "streamableHttp",
-      "url": "https://api.pyai.com/mcp",
+      "url": "https://api.pyai.com/mcp/speech",
       "disabled": false,
       "autoApprove": []
     }
@@ -23,10 +22,10 @@ with URL `https://api.pyai.com/mcp`. For Cline versions using JSON settings:
 ```
 
 Merge this entry with existing servers; do not overwrite unrelated settings.
-With Cline CLI, the equivalent is:
+With Cline CLI, the equivalent for a focused server (or full `/mcp`) is:
 
 ```sh
-cline mcp add pyai https://api.pyai.com/mcp --transport http --yes
+cline mcp add pyai-speech https://api.pyai.com/mcp/speech --transport http --yes
 ```
 
 Complete Cline's browser OAuth flow, select the intended PyAI project and review
