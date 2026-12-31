@@ -5,9 +5,10 @@ description: "Transcribe code-switched Hindi, Romanized Hinglish, and noisy 8 kH
 
 # Hindi, Hinglish & 8 kHz Call Speech-to-Text
 
-Use this skill specifically when transcribing Hindi, code-switched Hinglish (mixed Hindi-English), or noisy 8 kHz telephony call recordings that need speaker labels, word timestamps, or Romanized (`output_script: "latin"`) Hinglish output. Connect `https://api.pyai.com/mcp/speech`, `https://api.pyai.com/mcp/transcription`, or `https://api.pyai.com/mcp` via browser OAuth. Keep credentials out of chat.
+Use this skill specifically when transcribing Hindi, code-switched Hinglish (mixed Hindi-English), or noisy 8 kHz telephony call recordings that need speaker labels, word timestamps, or Romanized (`output_script: "latin"`) Hinglish output. Connect `https://api.pyai.com/mcp/speech` or `https://api.pyai.com/mcp` via browser OAuth. Keep credentials out of chat.
 
 Tools: `whoami`, `transcribe_audio`, `create_transcription_job`, `get_transcription_job`, `list_transcription_jobs`
+Tools (speech): `get_project_info`, `transcribe_audio`, `create_transcription_job`, `get_transcription_job`, `list_transcription_jobs`
 
 Cloud processing applies; stop first if audio must remain strictly on-device. When the user supplies an authorized recording or HTTPS URL, transcribe directly on the first turn; only call `whoami` (or `get_project_info` on `/mcp/speech`) before submitting on a Live project, after a `401`/`402`/`403` error, or when verifying scopes (`hear:transcribe`, `transcribe:jobs`) and billing limits.
 

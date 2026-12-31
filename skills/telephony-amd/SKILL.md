@@ -8,6 +8,7 @@ description: "Configure and audit real-time answering-machine detection (AMD) fo
 Use this skill when setting up or diagnosing answering-machine detection (AMD) for outbound dialers, Twilio or Plivo Media Streams, or voice-agent campaigns. Connect the focused PyAI Telephony MCP server (`https://api.pyai.com/mcp/telephony`) or `https://api.pyai.com/mcp` via browser OAuth.
 
 Tools: `whoami`, `get_amd_config`, `configure_amd`, `list_amd_calls`, `get_amd_call`
+Tools (telephony): `get_project_info`, `get_amd_config`, `update_amd_config`
 
 Read-only inspection (`get_amd_config`, `list_amd_calls`, `get_amd_call`) can run directly on the first turn without stalling on an extra check; call `whoami` (or `get_project_info` on `/mcp/telephony`) before writing changes on a Live project or when troubleshooting scopes (`amd:read`, `amd:configure`).
 

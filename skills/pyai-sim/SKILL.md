@@ -8,6 +8,7 @@ description: "Build PyAI Omni voice-agent regression suites, promote Trace compl
 Use this skill for testing PyAI Omni voice agents, promoting PyAI Trace compliance findings into fictional-caller regression suites, and enforcing CI release gates (`check_sim_ci_gate`). For head-to-head benchmarks of external platforms (Retell, Vapi, ElevenLabs, LiveKit, Pipecat, custom WebSocket or SIP), use `voice-agent-testing` or `retell-to-omni-migration`. Connect `https://api.pyai.com/mcp/sim` or `https://api.pyai.com/mcp` via browser OAuth.
 
 Tools: `whoami`, `list_sim_profiles`, `register_sim_target`, `create_sim_shadow_omni`, `generate_sim_suite`, `promote_trace_to_sim`, `run_sim_suite`, `get_sim_run`, `run_sim_benchmark`, `get_sim_benchmark`, `check_sim_ci_gate`
+Tools (sim): `get_project_info`, `list_sim_profiles`, `register_sim_target`, `create_sim_shadow_omni`, `generate_sim_suite`, `promote_trace_to_sim`, `run_sim_suite`, `get_sim_run`, `run_sim_benchmark`, `get_sim_benchmark`, `check_sim_ci_gate`
 
 Read-only discovery (`list_sim_profiles`), suite generation (`generate_sim_suite`), Trace promotion (`promote_trace_to_sim`), `in_process_mock` dry runs, and CI gate checks (`check_sim_ci_gate`) do not place live calls and can run directly on the first turn. Live `run_sim_suite` and `run_sim_benchmark` runs consume `sim.minutes` for completed calls, so confirm target, scenario count, and project with the user before starting billable live runs (check `whoami` or `get_project_info` on Live projects or after auth/billing errors).
 

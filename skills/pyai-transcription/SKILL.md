@@ -5,9 +5,10 @@ description: "Transcribe multilingual audio and recordings into timestamped text
 
 # Transcription
 
-Use this skill for general multilingual speech-to-text transcription across recordings, voice notes, podcasts, and meetings. For code-switched Hindi-English (Roman Hinglish) or noisy 8 kHz Indian telephony calls, use the `hindi-hinglish-stt` skill. Connect `https://api.pyai.com/mcp/speech`, `https://api.pyai.com/mcp/transcription`, or `https://api.pyai.com/mcp` via browser OAuth.
+Use this skill for general multilingual speech-to-text transcription across recordings, voice notes, podcasts, and meetings. For code-switched Hindi-English (Roman Hinglish) or noisy 8 kHz Indian telephony calls, use the `hindi-hinglish-stt` skill. Connect `https://api.pyai.com/mcp/speech` or `https://api.pyai.com/mcp` via browser OAuth.
 
 Tools: `whoami`, `transcribe_audio`, `create_transcription_job`, `get_transcription_job`, `list_transcription_jobs`
+Tools (speech): `get_project_info`, `transcribe_audio`, `create_transcription_job`, `get_transcription_job`, `list_transcription_jobs`
 
 Hear uses cloud processing. If audio must stay strictly on-device, stop before uploading it. If zero retention is required, verify a compliant endpoint and account policy first.
 
