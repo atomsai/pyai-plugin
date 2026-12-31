@@ -1,7 +1,7 @@
 {
   "name": "pyai",
-  "version": "0.1.7",
-  "description": "Build an interruptible website voice assistant, transcribe Hindi-English calls with speaker labels, generate speech, dub recordings, test voice agents with Sim, or make user-approved calls.",
+  "version": "0.1.8",
+  "description": "Build an interruptible website voice assistant in one prompt, transcribe Hindi-English calls with speaker labels, generate speech, dub recordings, test voice agents with Sim, or make user-approved calls.",
   "author": {
     "name": "AtomsAI",
     "url": "https://pyai.com"
@@ -31,7 +31,7 @@
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "PyAI — Voice AI",
+    "displayName": "PyAI: Voice AI",
     "shortDescription": "Speech, transcription, voice agents & Sim testing",
     "longDescription": "PyAI connects Codex to your authorized PyAI project via browser OAuth 2.1 + PKCE so no API key is stored locally. Generate natural speech (Speak), transcribe multilingual and Hindi-English audio with speaker labels (Hear), build realtime voice agents and website voice widgets (Omni), test voice agents with noisy-call simulations and CI gates (Sim), dub audio (Dub), direct multi-line narration (Cast), and review call compliance (Trace) or summaries (Recap).",
     "developerName": "AtomsAI, Inc.",
@@ -45,9 +45,9 @@
       "Translate and dub supplied audio recordings (Dub)"
     ],
     "defaultPrompt": [
-      "Show me which PyAI tools support text-to-speech and check my connected project limits.",
-      "Transcribe this call recording with speaker labels and summarize action items.",
-      "Create a noisy-call simulation suite to test my customer support voice agent."
+      "Say \"Welcome to PyAI\" in a warm English voice and return the playable audio.",
+      "Set up a friendly dental clinic receptionist voice agent with a greeting preview and live test link.",
+      "Generate a noisy-call simulation suite to test my customer support voice agent."
     ],
     "websiteURL": "https://pyai.com/mcp",
     "supportURL": "https://github.com/atomsai/pyai-plugin/issues",

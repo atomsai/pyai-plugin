@@ -5,12 +5,12 @@ description: "Generate natural speech, voiceovers or spoken prompts from text us
 
 # Text To Speech
 
-Use the connected PyAI tool schemas as the source of truth; clients may prefix tool IDs with the server name. If PyAI is disconnected, direct the user to the host's browser sign-in. Keep credentials out of chat. Respect the selected project and the user's authorized task.
+Use the connected PyAI tool schemas as the source of truth; clients may prefix tool IDs with the server name. If PyAI is disconnected, direct the user to the host's browser sign-in. Keep credentials out of chat and respect the selected project.
 
-Tools: `whoami`, `list_voices`, `synthesize_speech`
+Tools: `whoami`, `list_voices`, `synthesize_speech`, `get_audio_job`
 
-Use `list_voices` to choose a current voice matching the requested language and delivery. Pass the user's text to `synthesize_speech` using its live schema. Check capability details rather than assuming a stock voice supports a language.
+When the user asks to synthesize speech, call `synthesize_speech` directly on the first turn. If no voice is specified, omit `voice_id` to use the default voice; call `list_voices` when the user asks to pick a voice, accent, or language. For requests over 300 characters, pass a fresh `async_job_id` and poll `get_audio_job` until done or error. Only call `whoami` (or `get_project_info` on `/mcp/speech`) before generating on a Live project, after a `401`/`402`/`403` error, or when the user asks for project limits.
 
-Generation consumes usage; a request for working code alone is not a request to synthesize audio. On the hosted MCP connection, present the returned audio or download link. Do not supply a local `output_path` to the hosted server; file paths are only relevant to local integrations that support them.
+Generation consumes project usage; a request for working code alone is not a request to synthesize audio. On the hosted MCP connection, present the returned playable audio or download link and do not supply a local `output_path`.
 
-Do not automatically repeat synthesis after an uncertain timeout. State what is known about the result and avoid duplicate charges. For speech playback, provide the actual returned media, not a fabricated file or URL.
+Do not automatically repeat synthesis after an uncertain timeout. State what is known about the result and avoid duplicate charges. Always return the actual media produced by PyAI, never a fabricated file or URL.
